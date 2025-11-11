@@ -31,34 +31,35 @@ export const GroupsPage: React.FC = () => {
 
   return (
     <Layout>
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-        <div className="flex items-center gap-3 flex-wrap">
-          <h1 className="text-xl font-semibold text-brand-blue">Grupos</h1>
-          <span className="inline-flex items-center gap-1 bg-brand-blue text-white text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
-            Total: {groups.length}
-          </span>
-          {search.trim() && (
-            <span className="inline-flex items-center gap-1 bg-brand-green text-brand-blue text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
-              Filtrados: {filtered.length}
-            </span>
-          )}
-        </div>
-        <div className="flex gap-2 w-full md:w-auto">
-          <div className="relative flex-1 md:flex-none">
-            <svg aria-hidden="true" className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-dark/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-            <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar por nome..." className="w-full border rounded pl-8 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green" />
+      <div className="max-w-3xl mx-auto">
+        <div className="flex flex-col gap-4 mb-6">
+          <div className="flex items-center justify-between gap-4 flex-wrap">
+            <div className="flex items-center gap-3 flex-wrap">
+              <h1 className="text-xl font-semibold text-brand-blue break-words hyphens-auto">Grupos</h1>
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-gray-light text-brand-blue border border-brand-blue/20">
+                Total: {groups.length}
+              </span>
+              {search.trim() && (
+                <span className="inline-flex items-center gap-1 bg-brand-green text-brand-blue text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
+                  Filtrados: {filtered.length}
+                </span>
+              )}
+            </div>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+              <div className="relative flex-1 sm:flex-none min-w-[180px]">
+                <svg aria-hidden="true" className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-dark/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar por nome..." className="w-full border rounded pl-8 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green" />
+              </div>
+              <button onClick={() => setCreateOpen(true)} className="bg-brand-green text-brand-blue px-4 py-2 rounded text-sm font-medium hover:opacity-90 whitespace-nowrap w-full sm:w-auto">Novo Grupo</button>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="flex justify-end mb-6">
-        <button onClick={() => setCreateOpen(true)} className="bg-brand-green text-brand-blue px-4 py-2 rounded text-sm font-medium hover:opacity-90">Novo Grupo</button>
-      </div>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="flex flex-col gap-4">
         {filtered.map(g => (
-          <div key={g.id} className="bg-white rounded shadow p-4 flex flex-col gap-3">
+            <div key={g.id} className="bg-white rounded shadow p-4 flex flex-col gap-3">
             {editingId === g.id ? (
               <GroupEditInline
                 id={g.id}
@@ -69,7 +70,7 @@ export const GroupsPage: React.FC = () => {
               />
             ) : (
               <>
-                <h3 className="font-semibold text-brand-blue">{g.name}</h3>
+                <h3 className="font-semibold text-brand-blue break-words hyphens-auto max-w-full overflow-hidden">{g.name}</h3>
                 <p className="text-xs text-gray-dark/70">Painéis: {g.dashboards.length}</p>
                 <div className="flex gap-2 mt-auto">
                   <Link to={`/grupos/${g.id}/painéis`} className="bg-brand-blue text-white text-xs px-3 py-1 rounded hover:opacity-90">Ver painéis</Link>
@@ -88,9 +89,10 @@ export const GroupsPage: React.FC = () => {
             )}
           </div>
         ))}
+        </div>
+        {filtered.length === 0 && <p className="text-sm text-gray-dark">Nenhum grupo encontrado.</p>}
+        <CreateGroupModal open={createOpen} onClose={() => setCreateOpen(false)} onCreate={handleCreate} existingNames={groups.map(g => g.name)} />
       </div>
-  {filtered.length === 0 && <p className="text-sm text-gray-dark">Nenhum grupo encontrado.</p>}
-  <CreateGroupModal open={createOpen} onClose={() => setCreateOpen(false)} onCreate={handleCreate} existingNames={groups.map(g => g.name)} />
     </Layout>
   );
 };

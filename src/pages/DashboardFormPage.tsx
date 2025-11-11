@@ -18,6 +18,7 @@ export const DashboardFormPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode 
   const [officialUrl, setOfficialUrl] = useState(existing?.officialUrl || '');
   const [attempted, setAttempted] = useState(false);
   const [customBackground, setCustomBackground] = useState(existing?.customBackground || false);
+  const [errors, setErrors] = useState<string[]>([]);
 
   useEffect(() => {
     if (mode === 'edit' && !existing) {
@@ -28,10 +29,25 @@ export const DashboardFormPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode 
 
   if (!group) return <Layout><p className="text-sm">Grupo não encontrado.</p></Layout>;
 
+  const validate = () => {
+    const list: string[] = [];
+    const trimmedName = name.trim();
+    const trimmedUrl = officialUrl.trim();
+    if (!trimmedName) list.push('Nome é obrigatório.');
+    if (trimmedName && trimmedName.length < 3) list.push('Nome mínimo 3 caracteres.');
+    if (trimmedName && trimmedName.length > 50) list.push('Nome máximo 50 caracteres.');
+    if (!trimmedUrl) list.push('URL é obrigatória.');
+    try {
+      if (trimmedUrl) new URL(trimmedUrl); else {/* ignore */}
+    } catch { list.push('URL inválida.'); }
+    return list;
+  };
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-  setAttempted(true);
-  if (!name.trim() || !officialUrl.trim()) return; // show validation errors
+    setAttempted(true);
+    const list = validate();
+    setErrors(list);
+    if (list.length) return;
     const ok = await confirm({
       title: mode === 'create' ? 'Criar painel' : 'Salvar alterações',
       message: mode === 'create' ? `Confirmar criação do painel "${name.trim()}"?` : `Confirmar salvar alterações no painel "${existing?.name}"?`
@@ -61,13 +77,21 @@ export const DashboardFormPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode 
       <form onSubmit={handleSubmit} className="bg-white shadow rounded p-6 max-w-xl space-y-4">
         <div>
           <label className="block text-sm font-medium mb-1" htmlFor="name">Nome do painel</label>
-          <input id="name" value={name} onChange={e => setName(e.target.value)} required className={`w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-green ${attempted && !name.trim() ? 'border-red-500 ring-red-500 focus:ring-red-500' : ''}`} />
-          {attempted && !name.trim() && <p className="text-[11px] text-red-600 mt-1">Nome é obrigatório.</p>}
+          <input id="name" value={name} onChange={e => setName(e.target.value)} maxLength={50} className={`w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-green ${attempted && errors.some(e => e.toLowerCase().includes('nome')) ? 'border-red-500 ring-red-500 focus:ring-red-500' : ''}`} />
+          <div className="flex justify-between mt-1">
+            <p className="text-[11px] text-gray-dark">{name.length}/50</p>
+            {attempted && name.trim() && name.trim().length < 3 && <p className="text-[11px] text-gray-dark">Mínimo 3.</p>}
+          </div>
+          <ul className="mt-1 space-y-1" aria-live="assertive">
+            {attempted && errors.filter(e => e.toLowerCase().includes('nome')).map(e => <li key={e} className="text-[11px] text-red-600">{e}</li>)}
+          </ul>
         </div>
         <div>
           <label className="block text-sm font-medium mb-1" htmlFor="url">URL oficial (Power BI, etc.)</label>
-            <input id="url" value={officialUrl} onChange={e => setOfficialUrl(e.target.value)} required className={`w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-green ${attempted && !officialUrl.trim() ? 'border-red-500 ring-red-500 focus:ring-red-500' : ''}`} />
-          {attempted && !officialUrl.trim() && <p className="text-[11px] text-red-600 mt-1">URL é obrigatória.</p>}
+          <input id="url" value={officialUrl} onChange={e => setOfficialUrl(e.target.value)} className={`w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-green ${attempted && errors.filter(e => e.toLowerCase().includes('url')).length ? 'border-red-500 ring-red-500 focus:ring-red-500' : ''}`} />
+          <ul className="mt-1 space-y-1" aria-live="assertive">
+            {attempted && errors.filter(e => e.toLowerCase().includes('url')).map(e => <li key={e} className="text-[11px] text-red-600">{e}</li>)}
+          </ul>
         </div>
         <div className="flex items-center gap-2">
           <input id="bg" type="checkbox" checked={customBackground} onChange={e => setCustomBackground(e.target.checked)} />

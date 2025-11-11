@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { nanoid } from 'nanoid';
+import { fleetSampleGroups } from '../data/fleetSampleData';
 
 // Data shapes
 export interface Dashboard {
@@ -32,7 +33,8 @@ interface DataContextType {
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
 
-const LS_KEY = 'ad_data_v1';
+// Bump LS_KEY version if you want to force a reseed for everyone.
+const LS_KEY = 'ad_data_v2';
 const MAX_GROUP_NAME_LEN = 50;
 
 function slugify(input: string): string {
@@ -45,48 +47,15 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     const stored = localStorage.getItem(LS_KEY);
     if (stored) {
-      setGroups(JSON.parse(stored));
-    } else {
-      // Seed sample groups and dashboards with distinct authors/dates
-      const g1: Group = { id: nanoid(), name: 'Cliente Alfa', dashboards: [] };
-      const g2: Group = { id: nanoid(), name: 'Cliente Beta', dashboards: [] };
-      const now = Date.now();
-      const sampleDashboards: Dashboard[] = [
-        {
-          id: nanoid(),
-          groupId: g1.id,
-          name: 'Vendas Mensal',
-          slug: slugify('Vendas Mensal'),
-          officialUrl: 'https://powerbi.example.com/report/vendas-mensal',
-          customBackground: false,
-          author: 'admin@addiante.com.br',
-          updatedAt: new Date(now - 1000 * 60 * 60).toISOString() // 1h ago
-        },
-        {
-          id: nanoid(),
-          groupId: g1.id,
-          name: 'Custos Operacionais',
-          slug: slugify('Custos Operacionais'),
-          officialUrl: 'https://powerbi.example.com/report/custos-operacionais',
-          customBackground: true,
-          author: 'analista@cliente.com.br',
-          updatedAt: new Date(now - 1000 * 60 * 10).toISOString() // 10m ago
-        },
-        {
-          id: nanoid(),
-          groupId: g2.id,
-          name: 'Marketing Leads',
-          slug: slugify('Marketing Leads'),
-          officialUrl: 'https://powerbi.example.com/report/marketing-leads',
-          customBackground: false,
-          author: 'admin@addiante.com.br',
-          updatedAt: new Date(now - 1000 * 60 * 30).toISOString() // 30m ago
-        }
-      ];
-      g1.dashboards = sampleDashboards.filter(d => d.groupId === g1.id);
-      g2.dashboards = sampleDashboards.filter(d => d.groupId === g2.id);
-      setGroups([g1, g2]);
+      try {
+        setGroups(JSON.parse(stored));
+        return;
+      } catch (e) {
+        console.warn('Failed to parse stored data, reseeding.', e);
+      }
     }
+    // No stored data (or parse failed): seed with fleet sample data.
+    setGroups(fleetSampleGroups);
   }, []);
 
   useEffect(() => {

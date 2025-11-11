@@ -19,8 +19,20 @@ export const LoginPage: React.FC = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-brand-blue/5 p-4">
       <form onSubmit={handleSubmit} className="bg-white shadow rounded-lg p-8 w-full max-w-md space-y-6">
-        <h1 className="text-2xl font-semibold text-brand-blue">Entrar</h1>
-        <p className="text-sm text-gray-dark">Acesse o Addiante DashHub</p>
+        <div className="flex flex-col items-center gap-2 mb-2">
+          <div className="bg-brand-blue/95 rounded-md p-3 shadow-sm">
+            <img
+              src="https://addiante.com.br/wp-content/webp-express/webp-images/uploads/2023/06/Logo-Addiante-175x64-2.png.webp"
+              alt="Addiante"
+              className="h-12 w-auto object-contain select-none"
+              loading="lazy"
+            />
+          </div>
+          <div className="flex flex-col items-center leading-tight">
+            <h1 className="text-xl font-semibold text-brand-blue tracking-wide uppercase">Dash Hub</h1>
+          </div>
+        </div>
+        {/* Removed subtitle and access phrase per user request */}
         <div className="space-y-4">
           <div>
             <label className="block text-sm font-medium mb-1" htmlFor="email">Email</label>

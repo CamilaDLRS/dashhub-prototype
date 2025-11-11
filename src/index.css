@@ -4,3 +4,8 @@
 
 /* Global style adjustments for Addiante DashHub */
 body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; }
+
+/* Utility for nicer hyphenation on long titles/names */
+.hyphens-auto { hyphens: auto; word-break: normal; overflow-wrap: break-word; }
+/* Force wrap anywhere for extremely long continuous strings (like long identifiers) */
+.wrap-anywhere { overflow-wrap: anywhere; word-break: break-word; }

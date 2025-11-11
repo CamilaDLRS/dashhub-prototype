@@ -2,11 +2,13 @@ import React, { useMemo, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
 import { useData } from '../state/DataContext';
+import { useConfirm } from '../components/ConfirmDialog';
 
 export const DashboardsPage: React.FC = () => {
   const { groupId } = useParams();
   const { groups, deleteDashboard } = useData();
   const group = groups.find(g => g.id === groupId);
+  const confirm = useConfirm();
   const [authorFilter, setAuthorFilter] = useState('');
   const [dateOrder, setDateOrder] = useState<'asc' | 'desc'>('desc');
 
@@ -35,7 +37,13 @@ export const DashboardsPage: React.FC = () => {
           <h1 className="text-xl font-semibold text-brand-blue">Painéis - {group.name}</h1>
         </div>
         <div className="flex gap-3 items-center">
-          <input value={authorFilter} onChange={e => setAuthorFilter(e.target.value)} placeholder="Filtrar por autor" className="border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green" />
+          <div className="relative">
+            <svg aria-hidden="true" className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-dark/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input value={authorFilter} onChange={e => setAuthorFilter(e.target.value)} placeholder="Filtrar por autor" className="border rounded pl-8 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green" />
+          </div>
           <select value={dateOrder} onChange={e => setDateOrder(e.target.value as 'asc' | 'desc')} className="border rounded px-3 py-2 text-sm">
             <option value="desc">Recentes primeiro</option>
             <option value="asc">Antigos primeiro</option>
@@ -55,7 +63,15 @@ export const DashboardsPage: React.FC = () => {
             <p className="text-xs">URL padronizada: <code className="bg-gray-light px-1 py-0.5 rounded text-[11px]">https://torre.addiante.com.br/dashboards/{group ? group.name.toLowerCase().replace(/[^a-z0-9]+/g,'-') : 'grupo'}/{d.slug}</code></p>
             <div className="flex gap-2 mt-2">
               <Link to={`/grupos/${group.id}/painéis/${d.id}/editar`} className="bg-brand-blue text-white text-xs px-3 py-1 rounded">Editar</Link>
-              <button onClick={() => deleteDashboard(group.id, d.id)} className="bg-red-500 text-white text-xs px-3 py-1 rounded">Excluir</button>
+              <button onClick={async () => {
+                const ok = await confirm({
+                  title: 'Excluir painel',
+                  message: `Tem certeza que deseja excluir o painel "${d.name}"? Esta ação não pode ser desfeita.`,
+                  confirmText: 'Excluir',
+                  variant: 'danger'
+                });
+                if (ok) deleteDashboard(group.id, d.id);
+              }} className="bg-red-500 text-white text-xs px-3 py-1 rounded">Excluir</button>
             </div>
           </div>
         ))}

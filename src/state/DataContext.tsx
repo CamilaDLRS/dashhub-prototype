@@ -33,6 +33,7 @@ interface DataContextType {
 const DataContext = createContext<DataContextType | undefined>(undefined);
 
 const LS_KEY = 'ad_data_v1';
+const MAX_GROUP_NAME_LEN = 50;
 
 function slugify(input: string): string {
   return input.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -93,11 +94,23 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [groups]);
 
   const createGroup = (name: string) => {
-    setGroups(prev => [...prev, { id: nanoid(), name, dashboards: [] }]);
+    const clean = name.trim().slice(0, MAX_GROUP_NAME_LEN);
+    if (clean.length < 3) return; // too short
+    setGroups(prev => {
+      const exists = prev.some(g => g.name.toLowerCase() === clean.toLowerCase());
+      if (exists) return prev; // prevent duplicate
+      return [...prev, { id: nanoid(), name: clean, dashboards: [] }];
+    });
   };
 
   const updateGroup = (id: string, name: string) => {
-    setGroups(prev => prev.map(g => g.id === id ? { ...g, name } : g));
+    const clean = name.trim().slice(0, MAX_GROUP_NAME_LEN);
+    if (clean.length < 3) return; // too short
+    setGroups(prev => {
+      const exists = prev.some(g => g.id !== id && g.name.toLowerCase() === clean.toLowerCase());
+      if (exists) return prev; // prevent duplicate rename
+      return prev.map(g => g.id === id ? { ...g, name: clean } : g);
+    });
   };
 
   const deleteGroup = (id: string) => {

@@ -15,6 +15,7 @@ Prototype of a centralized dashboard link management platform for Addiante.
 - Dashboard standardized URL preview and simulated redirect page
 - Search/filter groups by name and dashboards by author / date order
 - Local sample seed data auto-created when storage is empty
+- Reusable confirmation dialogs wrapping create / edit / delete actions (see ConfirmProvider)
 
 ## Running
 Install dependencies and start dev server:
@@ -43,12 +44,14 @@ Client-side routing fallback is configured (SPA). For changes, edit `nginx.conf`
 `src/pages` holds page-level components (all UI text in pt-BR).
 `src/components` re-usable UI building blocks (English comments, pt-BR labels).
 `src/router` central route mapping including protected routes wrapper.
+`src/components/ConfirmDialog.tsx` implements a promise-based confirmation system (`useConfirm`) used before mutating operations.
 
 ## Future Integration Notes
 - Replace AuthContext mock with Firebase Auth SDK
 - Abstract localStorage to real API layer (REST or GraphQL)
 - Enhance permissions / role-based access
 - Add tests and ESLint configuration
+- Persist confirmation preferences or allow disabling repetitive confirmations per user.
 
 ## Branding
 Tailwind extended with Addiante colors (brand.green, brand.blue, gray.dark, gray.light). Layout uses a minimalist approach.

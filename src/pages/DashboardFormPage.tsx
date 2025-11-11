@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { Layout } from '../components/Layout';
 import { useData } from '../state/DataContext';
 import { useAuth } from '../state/AuthContext';
+import { useConfirm } from '../components/ConfirmDialog';
 
 export const DashboardFormPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) => {
   const { groupId, dashboardId } = useParams();
@@ -11,9 +12,11 @@ export const DashboardFormPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode 
   const { user } = useAuth();
   const group = groups.find(g => g.id === groupId);
   const existing = group?.dashboards.find(d => d.id === dashboardId);
+  const confirm = useConfirm();
 
   const [name, setName] = useState(existing?.name || '');
   const [officialUrl, setOfficialUrl] = useState(existing?.officialUrl || '');
+  const [attempted, setAttempted] = useState(false);
   const [customBackground, setCustomBackground] = useState(existing?.customBackground || false);
 
   useEffect(() => {
@@ -25,9 +28,15 @@ export const DashboardFormPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode 
 
   if (!group) return <Layout><p className="text-sm">Grupo não encontrado.</p></Layout>;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !officialUrl.trim()) return;
+  setAttempted(true);
+  if (!name.trim() || !officialUrl.trim()) return; // show validation errors
+    const ok = await confirm({
+      title: mode === 'create' ? 'Criar painel' : 'Salvar alterações',
+      message: mode === 'create' ? `Confirmar criação do painel "${name.trim()}"?` : `Confirmar salvar alterações no painel "${existing?.name}"?`
+    });
+    if (!ok) return;
     if (mode === 'create') {
       createDashboard(group.id, {
         groupId: group.id,
@@ -52,11 +61,13 @@ export const DashboardFormPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode 
       <form onSubmit={handleSubmit} className="bg-white shadow rounded p-6 max-w-xl space-y-4">
         <div>
           <label className="block text-sm font-medium mb-1" htmlFor="name">Nome do painel</label>
-          <input id="name" value={name} onChange={e => setName(e.target.value)} required className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-green" />
+          <input id="name" value={name} onChange={e => setName(e.target.value)} required className={`w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-green ${attempted && !name.trim() ? 'border-red-500 ring-red-500 focus:ring-red-500' : ''}`} />
+          {attempted && !name.trim() && <p className="text-[11px] text-red-600 mt-1">Nome é obrigatório.</p>}
         </div>
         <div>
           <label className="block text-sm font-medium mb-1" htmlFor="url">URL oficial (Power BI, etc.)</label>
-          <input id="url" value={officialUrl} onChange={e => setOfficialUrl(e.target.value)} required className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-green" />
+            <input id="url" value={officialUrl} onChange={e => setOfficialUrl(e.target.value)} required className={`w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-green ${attempted && !officialUrl.trim() ? 'border-red-500 ring-red-500 focus:ring-red-500' : ''}`} />
+          {attempted && !officialUrl.trim() && <p className="text-[11px] text-red-600 mt-1">URL é obrigatória.</p>}
         </div>
         <div className="flex items-center gap-2">
           <input id="bg" type="checkbox" checked={customBackground} onChange={e => setCustomBackground(e.target.checked)} />

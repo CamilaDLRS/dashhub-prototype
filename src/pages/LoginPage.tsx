@@ -21,12 +21,7 @@ export const LoginPage: React.FC = () => {
       <form onSubmit={handleSubmit} className="bg-white shadow rounded-lg p-8 w-full max-w-md space-y-6">
         <div className="flex flex-col items-center gap-2 mb-2">
           <div className="bg-brand-blue/95 rounded-md p-3 shadow-sm">
-            <img
-              src="https://addiante.com.br/wp-content/webp-express/webp-images/uploads/2023/06/Logo-Addiante-175x64-2.png.webp"
-              alt="Addiante"
-              className="h-12 w-auto object-contain select-none"
-              loading="lazy"
-            />
+            <span className="block text-white text-lg font-semibold tracking-wide px-2">DashHub</span>
           </div>
           <div className="flex flex-col items-center leading-tight">
             <h1 className="text-xl font-semibold text-brand-blue tracking-wide uppercase">Dash Hub</h1>

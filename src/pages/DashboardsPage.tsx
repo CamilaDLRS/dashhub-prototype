@@ -80,7 +80,7 @@ export const DashboardsPage: React.FC = () => {
             </div>
             <p className="text-xs text-gray-dark/80">Autor: {d.author}</p>
             <p className="text-xs">URL oficial: <a className="text-brand-blue underline" href={d.officialUrl} target="_blank" rel="noreferrer">abrir</a></p>
-            <p className="text-xs">URL padronizada: <code className="bg-gray-light px-1 py-0.5 rounded text-[11px] overflow-x-auto whitespace-nowrap block max-w-full">https://torre.addiante.com.br/dashboards/{group ? group.name.toLowerCase().replace(/[^a-z0-9]+/g,'-') : 'grupo'}/{d.slug}</code></p>
+            <p className="text-xs">URL padronizada: <code className="bg-gray-light px-1 py-0.5 rounded text-[11px] overflow-x-auto whitespace-nowrap block max-w-full">https://dashboards.acme.example/dashboards/{group ? group.name.toLowerCase().replace(/[^a-z0-9]+/g,'-') : 'grupo'}/{d.slug}</code></p>
             <div className="flex gap-2 mt-2">
               <button onClick={() => { setEditing(d.id); setEditOpen(true); }} className="bg-brand-blue text-white text-xs px-3 py-1 rounded">Editar</button>
               <button onClick={async () => {

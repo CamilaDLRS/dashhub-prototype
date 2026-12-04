@@ -154,7 +154,7 @@ export const DashboardCreateModal: React.FC<DashboardModalProps> = ({ open, mode
             {groupName && (
               <div>
                 <p className="font-medium mb-1">Pré-visualização URL padronizada:</p>
-                <code className="block text-[11px] whitespace-nowrap">https://torre.addiante.com.br/dashboards/{groupSlug || 'grupo'}/{dashSlug || 'painel'}</code>
+                <code className="block text-[11px] whitespace-nowrap">https://dashboards.acme.example/dashboards/{groupSlug || 'grupo'}/{dashSlug || 'painel'}</code>
               </div>
             )}
           </div>

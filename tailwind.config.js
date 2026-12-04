@@ -1,4 +1,4 @@
-/** Tailwind configuration with Addiante brand colors */
+/** Tailwind configuration with brand colors */
 export default {
   content: [
     './index.html',

@@ -1,4 +1,4 @@
-# Multi-stage build for Addiante DashHub Prototype
+# Multi-stage build for DashHub Prototype
 # Stage 1: Dependencies and build
 FROM node:20-alpine AS build
 

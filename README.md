@@ -1,6 +1,6 @@
-# Addiante DashHub (Prototype)
+# Acme DashHub (Prototype)
 
-Prototype of a centralized dashboard link management platform for Addiante.
+Prototype of a centralized dashboard link management platform for Acme, a fictional consulting company. Built as a university project at PUCPR.
 
 ## Tech Stack
 - React 19 + TypeScript
@@ -27,11 +27,11 @@ npm run dev
 ## Docker
 Build a production container image (multi-stage, served via Nginx):
 ```
-docker build -t addiante-dashhub:latest .
+docker build -t dashhub:latest .
 ```
 Run the container locally:
 ```
-docker run --rm -p 8080:80 addiante-dashhub:latest
+docker run --rm -p 8080:80 dashhub:latest
 ```
 Access in browser:
 ```
@@ -54,7 +54,7 @@ Client-side routing fallback is configured (SPA). For changes, edit `nginx.conf`
 - Persist confirmation preferences or allow disabling repetitive confirmations per user.
 
 ## Branding
-Tailwind extended with Addiante colors (brand.green, brand.blue, gray.dark, gray.light). Layout uses a minimalist approach.
+Tailwind extended with the Acme brand colors (brand.green, brand.blue, gray.dark, gray.light). Layout uses a minimalist approach.
 
 ## Disclaimer
 This is a prototype; no real authentication or external redirects executed.

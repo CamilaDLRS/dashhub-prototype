@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Global style adjustments for Addiante DashHub */
+/* Global style adjustments for DashHub */
 body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; }
 
 /* Utility for nicer hyphenation on long titles/names */

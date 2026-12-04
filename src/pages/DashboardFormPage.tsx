@@ -99,7 +99,7 @@ export const DashboardFormPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode 
         </div>
         <div className="text-xs bg-gray-light p-3 rounded">
           <p className="font-medium mb-1">Pré-visualização URL padronizada:</p>
-          <code className="block text-[11px]">https://torre.addiante.com.br/dashboards/{group.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}/{name.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-') || 'painel'}</code>
+          <code className="block text-[11px]">https://dashboards.example.com/dashboards/{group.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}/{name.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-') || 'painel'}</code>
         </div>
         <div className="flex gap-3 pt-2">
           <button type="submit" className="bg-brand-green text-brand-blue px-4 py-2 rounded font-medium">{mode === 'create' ? 'Salvar Painel' : 'Salvar Alterações'}</button>

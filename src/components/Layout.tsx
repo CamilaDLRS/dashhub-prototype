@@ -19,15 +19,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-gray-light via-white to-gray-light">
       <header className="bg-brand-blue text-white px-8 py-3 flex items-center justify-between shadow-md">
         <Link to="/grupos" className="flex items-center gap-2 group">
-          <img
-            src="https://addiante.com.br/wp-content/webp-express/webp-images/uploads/2023/06/Logo-Addiante-175x64-2.png.webp"
-            alt="Addiante"
-            width={175}
-            height={64}
-            className="h-10 w-auto object-contain select-none"
-            loading="lazy"
-          />
-          <span className="sr-only">Addiante DashHub</span>
+          <span className="text-lg font-semibold tracking-wide">DashHub</span>
+          <span className="sr-only">DashHub</span>
         </Link>
         <div className="flex items-center gap-4 text-sm">
           <span className="opacity-80">{user}</span>

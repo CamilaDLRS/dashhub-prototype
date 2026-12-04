@@ -19,8 +19,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-gray-light via-white to-gray-light">
       <header className="bg-brand-blue text-white px-8 py-3 flex items-center justify-between shadow-md">
         <Link to="/grupos" className="flex items-center gap-2 group">
-          <span className="text-lg font-semibold tracking-wide">DashHub</span>
-          <span className="sr-only">DashHub</span>
+          <span className="text-lg font-semibold tracking-wide">Acme</span>
+          <span className="sr-only">Acme DashHub</span>
         </Link>
         <div className="flex items-center gap-4 text-sm">
           <span className="opacity-80">{user}</span>
